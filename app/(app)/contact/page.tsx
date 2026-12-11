@@ -12,6 +12,7 @@ import { sectorListQuery } from "@/hooks/sector/sectorListQuery";
 import type { Sector } from "@/hooks/sector/type";
 import { quoteRequestQuery } from "@/hooks/quoteRequest/quoteRequestQuery";
 import { uploadMedia } from "@/lib/uploadMedia";
+import { PageLoader } from "@/components/PageLoader";
 import { useLocaleStore } from "@/store/locale-store";
 
 function ContactContainer({ children }: { children: React.ReactNode }) {
@@ -74,7 +75,8 @@ export default function ContactPage() {
   >("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  if (isLoading || error || !data) return null;
+  if (isLoading) return <PageLoader />;
+  if (error || !data) return null;
 
   const handleChange = (
     e: React.ChangeEvent<

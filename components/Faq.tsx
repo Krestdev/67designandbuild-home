@@ -9,7 +9,8 @@ import type { FaqPageGlobal, Faq as FaqEntry } from "@/hooks/faq/type";
 import { Container } from "@/components/Container";
 import { useLocaleStore } from "@/store/locale-store";
 
-export function Faq() {
+// `fallback` is shown while loading; left out where the FAQ is only a page section.
+export function Faq({ fallback = null }: { fallback?: React.ReactNode }) {
   const [openId, setOpenId] = useState<number | null>(1);
   const { locale } = useLocaleStore();
 
@@ -31,7 +32,7 @@ export function Faq() {
     queryFn: () => faqListQuery.get({ locale }),
   });
 
-  if (introLoading || listLoading) return null;
+  if (introLoading || listLoading) return fallback;
 
   if (introError || listError) {
     console.error("Faq section failed to load:", introError ?? listError);
