@@ -6,6 +6,7 @@ import { careerGlobalQuery } from "@/hooks/career/careerGlobalQuery";
 import { careerListQuery } from "@/hooks/career/careerListQuery";
 import type { CareerGlobal, Career, CareerProfile } from "@/hooks/career/type";
 import { ArrowUpRight } from "lucide-react";
+import { PageLoader } from "@/components/PageLoader";
 import { useLocaleStore } from "@/store/locale-store";
 import type { MessageKey } from "@/providers/messages";
 
@@ -52,7 +53,7 @@ export default function CareerPage() {
     queryFn: () => careerListQuery.get({ locale }),
   });
 
-  if (introLoading || listLoading) return null;
+  if (introLoading || listLoading) return <PageLoader />;
   if (introError || listError || !intro) return null;
 
   const jobs = careers ?? [];

@@ -9,6 +9,7 @@ import { sectorListQuery } from "@/hooks/sector/sectorListQuery";
 import type { Sector } from "@/hooks/sector/type";
 import type { Catalog } from "@/hooks/catalog/type";
 import { CtaBanner } from "@/components/CtaBanner";
+import { PageLoader } from "@/components/PageLoader";
 import { useLocaleStore } from "@/store/locale-store";
 
 function SectorContainer({ children }: { children: React.ReactNode }) {
@@ -113,7 +114,7 @@ export default function SectorPage({
       }),
   });
 
-  if (isLoading) return null;
+  if (isLoading) return <PageLoader />;
   if (error) return null;
   if (!sectors || sectors.length === 0) notFound();
 
