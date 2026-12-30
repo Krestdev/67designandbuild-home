@@ -8,6 +8,7 @@ import { RichText } from "@payloadcms/richtext-lexical/react";
 import { catalogListQuery } from "@/hooks/catalog/catalogListQuery";
 import type { Catalog } from "@/hooks/catalog/type";
 import { CtaBanner } from "@/components/CtaBanner";
+import { PageLoader } from "@/components/PageLoader";
 import { useLocaleStore } from "@/store/locale-store";
 import type { MessageKey } from "@/providers/messages";
 
@@ -74,7 +75,7 @@ export default function RealisationDetailPage({
     enabled: !!categoryId,
   });
 
-  if (isLoading) return null;
+  if (isLoading) return <PageLoader />;
   if (error) return null;
   if (!item) notFound();
 

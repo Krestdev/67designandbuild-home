@@ -6,6 +6,7 @@ import { aboutQuery } from "@/hooks/about/aboutQuery";
 import type { AboutGlobal } from "@/hooks/about/type";
 import { PartnerLogos } from "@/components/PartnerLogos";
 import { CtaBanner } from "@/components/CtaBanner";
+import { PageLoader } from "@/components/PageLoader";
 import { useLocaleStore } from "@/store/locale-store";
 
 // NOTE: using a local wrapper instead of <Container> — Figma confirms 24px
@@ -23,7 +24,8 @@ export default function AboutPage() {
     queryFn: () => aboutQuery.getBlobal({ locale }),
   });
 
-  if (isLoading || error || !data) return null;
+  if (isLoading) return <PageLoader />;
+  if (error || !data) return null;
 
   const directionPhoto =
     data.direction?.person?.photo &&

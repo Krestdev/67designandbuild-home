@@ -11,22 +11,17 @@ import { Sectors } from "@/components/Sector";
 import { Faq } from "@/components/Faq";
 import { CtaBanner } from "@/components/CtaBanner";
 import { Container } from "@/components/Container";
+import { PageLoader } from "@/components/PageLoader";
 import { useLocaleStore } from "@/store/locale-store";
 
 export default function Home() {
-  const { locale, t } = useLocaleStore();
+  const { locale } = useLocaleStore();
   const { data, isLoading, error } = useQuery({
     queryKey: ["home", locale],
     queryFn: () => homeQuery.getBlobal({ depth: 2, locale }),
   });
 
-  if (isLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        {t("loading")}
-      </div>
-    );
-  }
+  if (isLoading) return <PageLoader />;
 
   if (error || !data) {
     return (

@@ -9,6 +9,15 @@
   }
 }
 
+@keyframes page-loader {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 

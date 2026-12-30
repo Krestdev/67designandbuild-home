@@ -12,6 +12,7 @@ import { contactQuery } from "@/hooks/contact/contactQuery";
 import type { Career, CareerGlobal, CareerProfile } from "@/hooks/career/type";
 import type { ContactGlobal } from "@/hooks/contact/type";
 import { CtaBanner } from "@/components/CtaBanner";
+import { PageLoader } from "@/components/PageLoader";
 import { useLocaleStore } from "@/store/locale-store";
 import type { MessageKey } from "@/providers/messages";
 
@@ -64,7 +65,7 @@ export default function CareerDetailPage({
 
   const job = matches?.[0];
 
-  if (isLoading) return null;
+  if (isLoading) return <PageLoader />;
   if (error) return null;
   if (!job) notFound();
 

@@ -8,6 +8,7 @@ import { categoryListQuery } from "@/hooks/article/categoryListQuery";
 import type { ActualitesGlobal, Article, Category } from "@/hooks/article/type";
 import { formatArticleDate } from "@/lib/formatArticleDate";
 import { CtaBanner } from "@/components/CtaBanner";
+import { PageLoader } from "@/components/PageLoader";
 import { useLocaleStore } from "@/store/locale-store";
 
 function ActualitesContainer({ children }: { children: React.ReactNode }) {
@@ -66,7 +67,7 @@ export default function ActualitesPage() {
     queryFn: () => categoryListQuery.get({ locale }),
   });
 
-  if (introLoading || articlesLoading || categoriesLoading) return null;
+  if (introLoading || articlesLoading || categoriesLoading) return <PageLoader />;
   if (introError || articlesError || categoriesError || !intro) return null;
 
   const allArticles = articles ?? [];

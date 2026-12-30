@@ -9,6 +9,7 @@ import { articleListQuery } from "@/hooks/article/articleListQuery";
 import type { Article } from "@/hooks/article/type";
 import { formatArticleDate } from "@/lib/formatArticleDate";
 import { CtaBanner } from "@/components/CtaBanner";
+import { PageLoader } from "@/components/PageLoader";
 import { useLocaleStore } from "@/store/locale-store";
 
 function ArticleContainer({ children }: { children: React.ReactNode }) {
@@ -82,7 +83,7 @@ export default function ArticlePage({
     enabled: !!categoryId,
   });
 
-  if (articleLoading) return null;
+  if (articleLoading) return <PageLoader />;
   if (articleError) return null;
   if (!article) notFound();
 

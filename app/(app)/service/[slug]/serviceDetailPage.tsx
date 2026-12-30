@@ -8,6 +8,7 @@ import { serviceListQuery } from "@/hooks/service/serviceListQuery";
 import type { Service } from "@/hooks/service/type";
 import type { Catalog } from "@/hooks/catalog/type";
 import { CtaBanner } from "@/components/CtaBanner";
+import { PageLoader } from "@/components/PageLoader";
 import { useLocaleStore } from "@/store/locale-store";
 
 function ServiceContainer({ children }: { children: React.ReactNode }) {
@@ -73,7 +74,7 @@ export default function ServiceDetailPage({ slug }: { slug: string }) {
       }),
   });
 
-  if (serviceLoading) return null;
+  if (serviceLoading) return <PageLoader />;
   if (serviceError) return null;
   if (!services || services.length === 0) notFound();
 

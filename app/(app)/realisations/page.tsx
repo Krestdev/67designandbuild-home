@@ -10,6 +10,7 @@ import type { RealisationsGlobal } from "@/hooks/realisation/type";
 import type { Catalog } from "@/hooks/catalog/type";
 import type { Sector } from "@/hooks/sector/type";
 import { CtaBanner } from "@/components/CtaBanner";
+import { PageLoader } from "@/components/PageLoader";
 import { useLocaleStore } from "@/store/locale-store";
 
 function RealisationsContainer({ children }: { children: React.ReactNode }) {
@@ -35,7 +36,7 @@ export default function RealisationsPage() {
     queryFn: () => sectorListQuery.get({ locale }),
   });
 
-  if (introLoading || catalogLoading || sectorsLoading) return null;
+  if (introLoading || catalogLoading || sectorsLoading) return <PageLoader />;
   if (introError || catalogError || sectorsError || !intro) return null;
 
   const items = catalogItems ?? [];
